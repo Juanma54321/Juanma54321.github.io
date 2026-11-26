@@ -1,126 +1,1171 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Velvet Makeup | Tienda de Maquillaje</title>
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conteo Regresivo — Convivio de Fin de Año | 6 de Diciembre</title>
+
+  <!-- Google Fonts: Playfair Display (títulos elegantes) y Montserrat (números y textos claros) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN para diseño responsivo y utilidades modernas -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración personalizada de Tailwind para fuentes y colores temáticos -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serifDisplay: ['"Playfair Display"', 'Georgia', 'serif'],
+            sansModern: ['"Montserrat"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            champagne: '#F7E7CE',
+            goldLight: '#FDE68A',
+            goldMain: '#D4AF37',
+            goldDeep: '#AA8220',
+            wineDark: '#2A0A1B',
+            midnightBlue: '#090E23',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       ESTILOS GENERALES Y PALETA FESTIVA NOCTURNA
+       ========================================================================= */
+    :root {
+      --gold-primary: #e5c158;
+      --gold-soft: #f7e7ce;
+      --gold-glow: rgba(229, 193, 88, 0.45);
+      --wine-accent: #4c1130;
+      --night-deep: #090d20;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      color: #fdf8ee;
+      /* Degradado nocturno elegante: azul profundo + vino/borgoña cálido */
+      background-color: #090d20;
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(212, 175, 55, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 15% 82%, rgba(122, 23, 62, 0.42) 0%, transparent 52%),
+        radial-gradient(circle at 85% 75%, rgba(88, 16, 46, 0.36) 0%, transparent 50%),
+        linear-gradient(155deg, #070b1c 0%, #151230 38%, #2a0d22 76%, #180814 100%);
+      background-attachment: fixed;
+    }
+
+    /* =========================================================================
+       CANVAS DE PARTÍCULAS Y CONFETI A PANTALLA COMPLETA
+       ========================================================================= */
+    #festive-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* =========================================================================
+       GUIRNALDA DE LUCES CÁLIDAS DE FIESTA (PARTE SUPERIOR)
+       ========================================================================= */
+    .garland-wrapper {
+      position: relative;
+      width: 100%;
+      height: 68px;
+      overflow: hidden;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .garland-wire {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 46px;
+    }
+
+    .garland-lights {
+      position: relative;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 8px;
+    }
+
+    .bulb-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: gentleSway 5.5s ease-in-out infinite alternate;
+    }
+
+    /* Curvatura natural de caída para simular una guirnalda colgante */
+    .bulb-unit:nth-child(4n + 1) { margin-top: 8px; }
+    .bulb-unit:nth-child(4n + 2) { margin-top: 20px; }
+    .bulb-unit:nth-child(4n + 3) { margin-top: 24px; }
+    .bulb-unit:nth-child(4n + 4) { margin-top: 14px; }
+
+    .bulb-socket {
+      width: 8px;
+      height: 7px;
+      background: linear-gradient(180deg, #3b3228, #1a1512);
+      border-radius: 2px 2px 1px 1px;
+      border-bottom: 1px solid rgba(255, 215, 130, 0.35);
+    }
+
+    .bulb-glass {
+      width: 14px;
+      height: 20px;
+      border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+      position: relative;
+      animation: twinkleBulb 2.8s ease-in-out infinite alternate;
+    }
+
+    /* Pequeño brillo interno de cada foco */
+    .bulb-glass::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 4px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.72);
+      filter: blur(0.4px);
+    }
+
+    /* Variaciones cálidas de las luces de fiesta */
+    .bulb-gold {
+      background: radial-gradient(circle at 40% 35%, #fff9db, #f6c453 60%, #b87e14 100%);
+      box-shadow: 0 0 12px 3px rgba(246, 196, 83, 0.78), 0 0 28px 6px rgba(246, 196, 83, 0.35);
+    }
+
+    .bulb-champagne {
+      background: radial-gradient(circle at 40% 35%, #ffffff, #fbe6be 58%, #d6a96b 100%);
+      box-shadow: 0 0 12px 3px rgba(251, 230, 190, 0.8), 0 0 26px 6px rgba(251, 230, 190, 0.35);
+    }
+
+    .bulb-amber {
+      background: radial-gradient(circle at 40% 35%, #fff0d4, #ff9f43 60%, #b35309 100%);
+      box-shadow: 0 0 12px 3px rgba(255, 159, 67, 0.78), 0 0 26px 6px rgba(255, 159, 67, 0.32);
+    }
+
+    .bulb-ruby {
+      background: radial-gradient(circle at 40% 35%, #ffd6e0, #e14b6a 62%, #8a1632 100%);
+      box-shadow: 0 0 12px 3px rgba(225, 75, 106, 0.75), 0 0 26px 6px rgba(225, 75, 106, 0.3);
+    }
+
+    @keyframes twinkleBulb {
+      0% {
+        opacity: 0.62;
+        transform: scale(0.95);
+        filter: brightness(0.88);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.04);
+        filter: brightness(1.18);
+      }
+      100% {
+        opacity: 0.78;
+        transform: scale(0.98);
+        filter: brightness(0.96);
+      }
+    }
+
+    @keyframes gentleSway {
+      0% { transform: rotate(-2deg); }
+      100% { transform: rotate(2deg); }
+    }
+
+    /* =========================================================================
+       EFECTO GLASSMORPHISM Y DETALLES DORADOS DE LAS TARJETAS
+       ========================================================================= */
+    .glass-card {
+      background: linear-gradient(
+        160deg,
+        rgba(255, 245, 224, 0.1) 0%,
+        rgba(38, 16, 35, 0.45) 55%,
+        rgba(14, 15, 34, 0.62) 100%
+      );
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(235, 199, 114, 0.28);
+      box-shadow:
+        0 18px 40px rgba(4, 3, 12, 0.52),
+        inset 0 1px 0 rgba(255, 240, 198, 0.25),
+        0 0 24px rgba(212, 175, 55, 0.08);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(246, 211, 125, 0.52);
+      box-shadow:
+        0 22px 46px rgba(4, 3, 12, 0.6),
+        inset 0 1px 0 rgba(255, 244, 214, 0.35),
+        0 0 30px rgba(229, 193, 88, 0.18);
+    }
+
+    .glass-panel {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 243, 219, 0.07) 0%,
+        rgba(22, 11, 29, 0.56) 100%
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(235, 199, 114, 0.22);
+      box-shadow: 0 12px 32px rgba(4, 3, 12, 0.42);
+    }
+
+    /* Degradado metálico dorado para títulos y dígitos */
+    .gold-text-gradient {
+      background: linear-gradient(
+        180deg,
+        #fff7df 0%,
+        #f5d580 42%,
+        #d4a63a 78%,
+        #f7e2a8 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 12px rgba(212, 175, 55, 0.24));
+    }
+
+    /* Números tabulares para evitar saltos horizontales */
+    .countdown-number {
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      display: inline-block;
+    }
+
+    /* Animación suave cada vez que cambia un dígito (especialmente segundos) */
+    @keyframes digitTick {
+      0% {
+        transform: translateY(-6px) scale(1.06);
+        opacity: 0.72;
+        filter: drop-shadow(0 0 16px rgba(253, 224, 138, 0.65));
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+        filter: drop-shadow(0 2px 12px rgba(212, 175, 55, 0.24));
+      }
+    }
+
+    .tick-animate {
+      animation: digitTick 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Botón festivo dorado con efecto brillo deslizante */
+    .btn-festive {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f3d27a 0%, #d4a438 48%, #b37e18 100%);
+      color: #1f1106;
+      box-shadow:
+        0 10px 28px rgba(212, 164, 56, 0.36),
+        inset 0 1px 0 rgba(255, 252, 235, 0.65);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .btn-festive::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.45) 50%,
+        transparent 100%
+      );
+      transition: left 0.6s ease;
+    }
+
+    .btn-festive:hover::before {
+      left: 140%;
+    }
+
+    .btn-festive:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 14px 34px rgba(229, 193, 88, 0.5),
+        inset 0 1px 0 rgba(255, 255, 245, 0.8);
+      filter: brightness(1.05);
+    }
+
+    .btn-festive:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Animación de pulso para la celebración cuando llega a cero */
+    @keyframes celebrationGlow {
+      0%, 100% {
+        box-shadow: 0 0 28px rgba(246, 206, 102, 0.35), inset 0 0 20px rgba(246, 206, 102, 0.14);
+      }
+      50% {
+        box-shadow: 0 0 54px rgba(246, 206, 102, 0.65), inset 0 0 30px rgba(246, 206, 102, 0.25);
+      }
+    }
+
+    .celebration-banner {
+      animation: celebrationGlow 2.4s ease-in-out infinite;
+    }
+
+    /* Separador ornamental */
+    .ornament-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(235, 199, 114, 0.6), transparent);
+    }
+  </style>
 </head>
-<body>
-	<header class="site-header">
-		<div class="site-header__inner">
-			<div class="site-header__brand-group">
-				<div class="site-header__icon-slot" aria-hidden="true">
-					<img src="images/Logotipo_VELVET.png" alt="" />
-				</div>
-				<a href="#" class="site-header__brand">Velvet Makeup</a>
-			</div>
-			<nav class="site-header__nav" aria-label="Navegacion principal">
-				<a href="#catalogo">Catalogo</a>
-			</nav>
-		</div>
-	</header>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-amber-400/30 selection:text-amber-100">
+  <!-- Canvas de fondo: destellos dorados suaves + explosiones de confeti festivo -->
+  <canvas id="festive-canvas" aria-hidden="true"></canvas>
 
-	<main class="page-content">
-		<section class="hero" aria-labelledby="page-title">
-			<div class="hero__overlay"></div>
-			<div class="hero__content">
-				<img class="hero__logo" src="images/Logotipo_VELVET.png" alt="Logotipo Velvet Makeup" />
-				<div class="hero__text">
-					<p class="hero__eyebrow">Belleza Velvet Makeup</p>
-					<h1 id="page-title">Velvet Makeup Boutique</h1>
-					<p>Explora la coleccion de maquillaje Velvet Makeup y crea tu look ideal.</p>
-				</div>
-			</div>
-		</section>
+  <!-- Guirnalda animada de luces cálidas en la parte superior -->
+  <header class="garland-wrapper" aria-hidden="true">
+    <!-- Cable curvo decorativo en SVG -->
+    <svg
+      class="garland-wire"
+      viewBox="0 0 1440 46"
+      preserveAspectRatio="none"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M0,4 Q180,38 360,12 T720,14 T1080,12 T1440,8"
+        stroke="rgba(220, 185, 115, 0.42)"
+        stroke-width="2"
+        fill="none"
+      />
+    </svg>
+    <!-- Contenedor donde JS genera las bombillas adaptadas al ancho de pantalla -->
+    <div id="garland-lights" class="garland-lights"></div>
+  </header>
 
-		<section id="catalogo" class="layout">
-			<section class="products-section">
-			<div class="section-title">
-				<h2>Productos Velvet Makeup</h2>
-				<span id="product-count">0 productos</span>
-			</div>
-			<div id="products-grid" class="products-grid"></div>
-			</section>
+  <!-- Contenido principal centrado y responsivo -->
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-2 pb-10 w-full max-w-5xl mx-auto">
+    <!-- Insignia superior con fecha destacada -->
+    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-panel mb-5 text-xs sm:text-sm tracking-[0.18em] uppercase text-amber-200/95 font-medium">
+      <!-- Icono SVG estrella destellante -->
+      <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2L14.4 9.2L22 12L14.4 14.8L12 22L9.6 14.8L2 12L9.6 9.2L12 2Z" />
+      </svg>
+      <span id="target-date-badge">6 de Diciembre</span>
+      <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2L14.4 9.2L22 12L14.4 14.8L12 22L9.6 14.8L2 12L9.6 9.2L12 2Z" />
+      </svg>
+    </div>
 
-			<aside class="cart-panel">
-			<h2>Bolsa Velvet Makeup</h2>
-			<ul id="cart-items" class="cart-items"></ul>
+    <!-- Encabezado principal del evento -->
+    <section class="text-center max-w-3xl mx-auto mb-7 sm:mb-9">
+      <!-- Icono decorativo de copas de brindis -->
+      <div class="flex justify-center mb-3">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl glass-panel flex items-center justify-center border border-amber-300/35 shadow-lg">
+          <svg
+            class="w-9 h-9 sm:w-10 sm:h-10 text-amber-200"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <!-- Destellos de brindis -->
+            <path d="M32 7V13M23 11L26 15M41 11L38 15" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round" />
+            <!-- Copa izquierda -->
+            <path
+              d="M17 21L26.5 18L29.5 29.5C30.3 32.8 28.3 36.2 25 37C21.7 37.8 18.3 35.8 17.5 32.5L17 21Z"
+              stroke="#F7E7CE"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+              fill="rgba(229, 193, 88, 0.22)"
+            />
+            <path d="M25 37L27.8 48M22.2 49.5L33.4 46.7" stroke="#F7E7CE" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Copa derecha -->
+            <path
+              d="M47 21L37.5 18L34.5 29.5C33.7 32.8 35.7 36.2 39 37C42.3 37.8 45.7 35.8 46.5 32.5L47 21Z"
+              stroke="#F7E7CE"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+              fill="rgba(229, 193, 88, 0.22)"
+            />
+            <path d="M39 37L36.2 48M30.6 46.7L41.8 49.5" stroke="#F7E7CE" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
 
-			<div class="cart-summary">
-				<p>Subtotal</p>
-				<strong id="subtotal">$0.00</strong>
-			</div>
+      <h1 class="font-serifDisplay text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight gold-text-gradient leading-tight mb-3">
+        Convivio Fin de Año, Vecinos Organizados
+      </h1>
 
-			<button id="clear-cart" class="btn btn--secondary" type="button">Vaciar carrito</button>
-			<button id="checkout" class="btn btn--primary" type="button">Simular compra Velvet Makeup</button>
-			</aside>
-		</section>
-	</main>
+      <p class="text-sm sm:text-base md:text-lg text-amber-100/80 font-light leading-relaxed max-w-2xl mx-auto px-2">
+        Prepárate para compartir una noche inolvidable llena de música, buena comida, risas y la mejor compañía para despedir el año juntos.
+      </p>
 
-	<section id="checkout-modal" class="modal hidden" aria-hidden="true">
-		<div class="modal__card">
-			<h3>Simular compra Velvet Makeup</h3>
-			<p>Completa tus datos para finalizar tu compra en Velvet Makeup.</p>
+      <!-- Línea ornamental sutil -->
+      <div class="flex items-center justify-center gap-3 mt-5 max-w-xs mx-auto">
+        <div class="ornament-line flex-1"></div>
+        <span class="text-amber-300/80 text-xs tracking-widest uppercase font-medium" id="event-time-summary">
+          Inicio: 18:30 hrs
+        </span>
+        <div class="ornament-line flex-1"></div>
+      </div>
+    </section>
 
-			<label for="customer-name">Nombre</label>
-			<input id="customer-name" type="text" placeholder="Tu nombre" />
+    <!-- Banner de celebración (oculto hasta llegar a cero) -->
+    <section
+      id="celebration-section"
+      class="hidden w-full max-w-3xl mx-auto mb-8 rounded-3xl glass-card celebration-banner p-6 sm:p-10 text-center"
+      aria-live="assertive"
+    >
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-400/20 border border-amber-300/50 mb-4">
+        <svg class="w-9 h-9 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.3L19.5 10l-5.6 1.7L12 17l-1.9-5.3L4.5 10l5.6-1.7L12 3z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 19l1-2.5L8.5 15.5 6 14.5 5 12l-1 2.5L1.5 15.5 4 16.5 5 19zM19 19l.8-2 2-.8-2-.8-.8-2-.8 2-2 .8 2 .8.8 2z" />
+        </svg>
+      </div>
+      <h2 class="font-serifDisplay text-2xl sm:text-4xl md:text-5xl font-bold gold-text-gradient mb-3">
+        ¡Hoy es el gran Convivio de Fin de Año! ¡A celebrar!
+      </h2>
+      <p class="text-amber-100/85 text-sm sm:text-base max-w-xl mx-auto">
+        Alza tu copa, disfruta de la música y celebra cada momento compartido durante todo este año. ¡Salud y felices fiestas!
+      </p>
+    </section>
 
-			<label for="customer-address">Direccion</label>
-			<input id="customer-address" type="text" placeholder="Tu direccion" />
+    <!-- Tarjetas principales del conteo regresivo (4 tarjetas claras y responsivas) -->
+    <section
+      id="countdown-grid"
+      class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6 w-full max-w-4xl mx-auto mb-8"
+      aria-label="Tiempo faltante para el 6 de diciembre"
+      aria-live="polite"
+    >
+      <!-- Tarjeta: Días -->
+      <article class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center relative overflow-hidden">
+        <div class="absolute top-0 inset-x-6 h-[2px] bg-gradient-to-r from-transparent via-amber-300/65 to-transparent"></div>
+        <span
+          id="days-value"
+          class="countdown-number font-sansModern text-4xl sm:text-6xl lg:text-7xl font-extrabold gold-text-gradient tracking-tight"
+        >
+          00
+        </span>
+        <span class="mt-2.5 text-xs sm:text-sm uppercase tracking-[0.22em] text-amber-100/75 font-semibold">
+          Días
+        </span>
+      </article>
 
-			<div class="modal__actions">
-				<button id="cancel-checkout" class="btn btn--secondary" type="button">Cancelar</button>
-				<button id="confirm-checkout" class="btn btn--primary" type="button">Confirmar compra</button>
-			</div>
-		</div>
-	</section>
+      <!-- Tarjeta: Horas -->
+      <article class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center relative overflow-hidden">
+        <div class="absolute top-0 inset-x-6 h-[2px] bg-gradient-to-r from-transparent via-amber-300/65 to-transparent"></div>
+        <span
+          id="hours-value"
+          class="countdown-number font-sansModern text-4xl sm:text-6xl lg:text-7xl font-extrabold gold-text-gradient tracking-tight"
+        >
+          00
+        </span>
+        <span class="mt-2.5 text-xs sm:text-sm uppercase tracking-[0.22em] text-amber-100/75 font-semibold">
+          Horas
+        </span>
+      </article>
 
-	<footer class="site-footer">
-		<div class="site-footer__inner">
-			<p>© 2026 Velvet Makeup. Todos los derechos reservados.</p>
-			<nav aria-label="Enlaces legales">
-				<a href="#" id="privacy-policy-link" aria-label="Politica de privacidad (simulada)">Politica de privacidad</a>
-				<a href="#" id="cookies-policy-link" aria-label="Politica de cookies (simulada)">Manejo de cookies</a>
-			</nav>
-		</div>
-	</footer>
+      <!-- Tarjeta: Minutos -->
+      <article class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center relative overflow-hidden">
+        <div class="absolute top-0 inset-x-6 h-[2px] bg-gradient-to-r from-transparent via-amber-300/65 to-transparent"></div>
+        <span
+          id="minutes-value"
+          class="countdown-number font-sansModern text-4xl sm:text-6xl lg:text-7xl font-extrabold gold-text-gradient tracking-tight"
+        >
+          00
+        </span>
+        <span class="mt-2.5 text-xs sm:text-sm uppercase tracking-[0.22em] text-amber-100/75 font-semibold">
+          Minutos
+        </span>
+      </article>
 
-	<section id="legal-modal" class="modal hidden" aria-hidden="true">
-		<div class="modal__card modal__card--legal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
-			<div class="modal__header">
-				<div>
-					<p class="modal__eyebrow">Informacion legal</p>
-					<h3 id="legal-modal-title">Politica de privacidad y cookies</h3>
-				</div>
-				<button id="close-legal-modal" class="modal__close" type="button" aria-label="Cerrar ventana legal">&times;</button>
-			</div>
+      <!-- Tarjeta: Segundos -->
+      <article class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center relative overflow-hidden">
+        <div class="absolute top-0 inset-x-6 h-[2px] bg-gradient-to-r from-transparent via-amber-300/65 to-transparent"></div>
+        <span
+          id="seconds-value"
+          class="countdown-number font-sansModern text-4xl sm:text-6xl lg:text-7xl font-extrabold gold-text-gradient tracking-tight"
+        >
+          00
+        </span>
+        <span class="mt-2.5 text-xs sm:text-sm uppercase tracking-[0.22em] text-amber-100/75 font-semibold">
+          Segundos
+        </span>
+      </article>
+    </section>
 
-			<div class="legal-modal__sections">
-				<section id="privacy-policy-section" class="legal-section">
-					<h4>Politica de privacidad</h4>
-					<p>Recopilamos solo la informacion necesaria para procesar tu compra simulada, responder a tu solicitud y enviarte el resumen por WhatsApp.</p>
-					<p>Los datos que ingresas en el formulario no se almacenan en una base de datos local. Se usan unicamente para generar el mensaje de compra y completar la accion simulada.</p>
-				</section>
+    <!-- Acciones festivas principales -->
+    <section class="flex items-center justify-center mb-7 w-full">
+      <!-- Botón principal para brindar y lanzar confeti -->
+      <button
+        id="confetti-btn"
+        type="button"
+        class="btn-festive inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base tracking-wide cursor-pointer w-full sm:w-auto min-h-[52px]"
+      >
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9l1.2-7h7.6L17 12a5 5 0 01-10 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v1m5 1l-.8.8M7 4l.8.8" />
+        </svg>
+        <span>¡Brindar y Lanzar Confeti!</span>
+      </button>
+    </section>
 
-				<section id="cookies-policy-section" class="legal-section">
-					<h4>Manejo de cookies</h4>
-					<p>Este sitio usa cookies tecnicas solo si el navegador o la plataforma lo requieren para funciones basicas como navegacion o rendimiento.</p>
-					<p>No usamos cookies de seguimiento, publicidad ni analitica personalizada en esta version del proyecto.</p>
-				</section>
-			</div>
+    <!-- Detalles decorativos del ambiente del convivio -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-3xl mx-auto mt-1">
+      <div class="glass-panel rounded-2xl px-4 py-3.5 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-300/25 flex items-center justify-center shrink-0 text-amber-200">
+          <!-- Icono música -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-amber-200 uppercase tracking-wider">Música y Alegría</p>
+          <p class="text-xs text-amber-100/70">Ambiente festivo toda la velada</p>
+        </div>
+      </div>
 
-			<div class="modal__actions modal__actions--legal">
-				<button id="back-to-privacy" class="btn btn--secondary" type="button">Ver privacidad</button>
-				<button id="back-to-cookies" class="btn btn--secondary" type="button">Ver cookies</button>
-				<button id="confirm-close-legal" class="btn btn--primary" type="button">Cerrar</button>
-			</div>
-		</div>
-	</section>
+      <div class="glass-panel rounded-2xl px-4 py-3.5 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-300/25 flex items-center justify-center shrink-0 text-amber-200">
+          <!-- Icono cena/compartir -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17h18M5 17a7 7 0 0114 0M12 6v4m-2-4h4" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-amber-200 uppercase tracking-wider">Buena Comida</p>
+          <p class="text-xs text-amber-100/70">Sabores especiales de temporada</p>
+        </div>
+      </div>
 
-	<script src="script.js"></script>
+      <div class="glass-panel rounded-2xl px-4 py-3.5 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-300/25 flex items-center justify-center shrink-0 text-amber-200">
+          <!-- Icono compañía/brindis -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.5-9-9.2C1.6 8.5 3.6 5 7 5c2 0 3.5 1.1 5 2.9C13.5 6.1 15 5 17 5c3.4 0 5.4 3.5 4 6.8-2 4.7-9 9.2-9 9.2z" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-amber-200 uppercase tracking-wider">Gran Compañía</p>
+          <p class="text-xs text-amber-100/70">Celebrando los logros del año</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página discreto con estado actual -->
+  <footer class="relative z-10 text-center px-4 py-4 text-xs text-amber-100/55">
+    <p id="footer-status">Calculando tiempo exacto en tu zona horaria local...</p>
+  </footer>
+
+  <!-- Notificación flotante (toast) para confirmaciones suaves sin usar alert() -->
+  <div
+    id="toast-message"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl glass-panel border border-amber-300/40 text-amber-100 text-xs sm:text-sm font-medium shadow-xl opacity-0 translate-y-3 pointer-events-none transition-all duration-300"
+  ></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * APLICACIÓN: CONTEO REGRESIVO - CONVIVIO DE FIN DE AÑO (6 DE DICIEMBRE)
+     * =========================================================================
+     * Módulos incluidos:
+     * 1. Generación responsiva de la guirnalda superior de luces cálidas.
+     * 2. Lógica del conteo regresivo dinámico hacia el próximo 6 de diciembre
+     *    a las 18:30 hrs (con estado de celebración al llegar a 0).
+     * 3. Motor de partículas en <canvas> para destellos ambientales dorados y
+     *    confeti festivo interactivo/continuo.
+     */
+
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 1. REFERENCIAS AL DOM Y ESTADO DE LA APLICACIÓN
+      // =======================================================================
+      const dom = {
+        garlandLights: document.getElementById('garland-lights'),
+        targetDateBadge: document.getElementById('target-date-badge'),
+        eventTimeSummary: document.getElementById('event-time-summary'),
+        celebrationSection: document.getElementById('celebration-section'),
+        countdownGrid: document.getElementById('countdown-grid'),
+        daysValue: document.getElementById('days-value'),
+        hoursValue: document.getElementById('hours-value'),
+        minutesValue: document.getElementById('minutes-value'),
+        secondsValue: document.getElementById('seconds-value'),
+        confettiBtn: document.getElementById('confetti-btn'),
+        footerStatus: document.getElementById('footer-status'),
+        toast: document.getElementById('toast-message'),
+        canvas: document.getElementById('festive-canvas'),
+      };
+
+      // Constantes de la fecha y hora objetivo: 6 de diciembre a las 18:30 hrs
+      // (en JS, enero = 0, diciembre = 11)
+      const TARGET_MONTH_INDEX = 11;
+      const TARGET_DAY = 6;
+      const TARGET_HOUR = 18;
+      const TARGET_MINUTE = 30;
+
+      // Estado interno
+      const state = {
+        isCelebrating: false,
+        lastValues: {
+          days: null,
+          hours: null,
+          minutes: null,
+          seconds: null,
+        },
+        celebrationConfettiTimer: null,
+        toastTimer: null,
+      };
+
+      // =======================================================================
+      // 2. UTILIDADES DE NOTIFICACIONES
+      // =======================================================================
+
+      /**
+       * Muestra un mensaje flotante elegante y breve en pantalla.
+       */
+      function showToast(message) {
+        if (!dom.toast) return;
+        dom.toast.textContent = message;
+        dom.toast.classList.remove('opacity-0', 'translate-y-3');
+        dom.toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(() => {
+          dom.toast.classList.remove('opacity-100', 'translate-y-0');
+          dom.toast.classList.add('opacity-0', 'translate-y-3');
+        }, 2800);
+      }
+
+      // =======================================================================
+      // 3. GUIRNALDA DE LUCES FESTIVAS (ADAPTATIVA AL ANCHO)
+      // =======================================================================
+
+      /**
+       * Genera las bombillas cálidas de la guirnalda superior según el ancho de pantalla.
+       */
+      function renderGarlandLights() {
+        if (!dom.garlandLights) return;
+
+        const width = window.innerWidth;
+        // Cantidad equilibrada de bombillas para móvil, tablet y escritorio
+        const bulbCount = width < 480 ? 11 : width < 900 ? 18 : 26;
+        const colorClasses = ['bulb-gold', 'bulb-champagne', 'bulb-amber', 'bulb-ruby'];
+
+        dom.garlandLights.innerHTML = '';
+
+        for (let i = 0; i < bulbCount; i++) {
+          const unit = document.createElement('div');
+          unit.className = 'bulb-unit';
+          unit.style.animationDelay = `${(i * 0.27) % 3}s`;
+
+          const socket = document.createElement('div');
+          socket.className = 'bulb-socket';
+
+          const glass = document.createElement('div');
+          const colorClass = colorClasses[i % colorClasses.length];
+          glass.className = `bulb-glass ${colorClass}`;
+          // Desfase para que las luces parpadeen de forma orgánica y cálida
+          glass.style.animationDelay = `${((i * 0.43) % 2.4).toFixed(2)}s`;
+          glass.style.animationDuration = `${(2.2 + (i % 4) * 0.45).toFixed(2)}s`;
+
+          unit.appendChild(socket);
+          unit.appendChild(glass);
+          dom.garlandLights.appendChild(unit);
+        }
+      }
+
+      // =======================================================================
+      // 4. LÓGICA DEL CONTEO REGRESIVO DINÁMICO HACIA EL 6 DE DICIEMBRE (18:30)
+      // =======================================================================
+
+      /**
+       * Calcula la fecha objetivo del próximo 6 de diciembre a las 18:30 hrs y
+       * determina si hoy ya es el momento de celebración.
+       * - Si el 6 de diciembre a las 18:30 del año actual aún no ocurre -> usa el año actual.
+       * - Si hoy ES 6 de diciembre y ya son las 18:30 o más -> modo celebración activo todo el día.
+       * - Si ya pasó el 6 de diciembre (del 7 al 31 de diciembre) -> usa el 6 de diciembre del año siguiente.
+       */
+      function computeTargetEvent(now) {
+        const currentYear = now.getFullYear();
+
+        const eventThisYear = new Date(
+          currentYear,
+          TARGET_MONTH_INDEX,
+          TARGET_DAY,
+          TARGET_HOUR,
+          TARGET_MINUTE,
+          0,
+          0
+        );
+
+        const isTodayDecember6 =
+          now.getMonth() === TARGET_MONTH_INDEX && now.getDate() === TARGET_DAY;
+
+        // Si hoy es 6 de diciembre y ya se alcanzó la hora de inicio (18:30), celebrar todo el día
+        if (isTodayDecember6 && now >= eventThisYear) {
+          return {
+            targetDate: eventThisYear,
+            targetYear: currentYear,
+            hasReachedZero: true,
+          };
+        }
+
+        // Si la fecha/hora de este año todavía está en el futuro, usar este año
+        if (now < eventThisYear) {
+          return {
+            targetDate: eventThisYear,
+            targetYear: currentYear,
+            hasReachedZero: false,
+          };
+        }
+
+        // Si el 6 de diciembre de este año ya pasó, apuntar al próximo año
+        const nextYear = currentYear + 1;
+        const eventNextYear = new Date(
+          nextYear,
+          TARGET_MONTH_INDEX,
+          TARGET_DAY,
+          TARGET_HOUR,
+          TARGET_MINUTE,
+          0,
+          0
+        );
+
+        return {
+          targetDate: eventNextYear,
+          targetYear: nextYear,
+          hasReachedZero: false,
+        };
+      }
+
+      /**
+       * Actualiza un valor numérico en pantalla y dispara una animación suave si cambió.
+       */
+      function updateDigitElement(element, key, numericValue) {
+        const formatted = String(numericValue).padStart(2, '0');
+        if (state.lastValues[key] !== formatted) {
+          state.lastValues[key] = formatted;
+          element.textContent = formatted;
+
+          // Reiniciar animación CSS para dar sensación viva al cambio de dígitos
+          element.classList.remove('tick-animate');
+          void element.offsetWidth; // Forzar reflow ligero
+          element.classList.add('tick-animate');
+        }
+      }
+
+      /**
+       * Activa o desactiva la experiencia de celebración cuando el contador llega a cero.
+       */
+      function setCelebrationMode(active) {
+        state.isCelebrating = active;
+
+        if (active) {
+          dom.celebrationSection.classList.remove('hidden');
+
+          // Mostrar 00 en las 4 tarjetas
+          updateDigitElement(dom.daysValue, 'days', 0);
+          updateDigitElement(dom.hoursValue, 'hours', 0);
+          updateDigitElement(dom.minutesValue, 'minutes', 0);
+          updateDigitElement(dom.secondsValue, 'seconds', 0);
+
+          // Iniciar explosión continua de confeti si aún no estaba corriendo
+          if (!state.celebrationConfettiTimer) {
+            launchConfettiBurst(130);
+            state.celebrationConfettiTimer = setInterval(() => {
+              launchConfettiBurst(45, true);
+            }, 1400);
+          }
+        } else {
+          dom.celebrationSection.classList.add('hidden');
+
+          if (state.celebrationConfettiTimer) {
+            clearInterval(state.celebrationConfettiTimer);
+            state.celebrationConfettiTimer = null;
+          }
+        }
+      }
+
+      /**
+       * Ciclo principal que actualiza el conteo regresivo cada segundo.
+       */
+      function updateCountdown() {
+        const now = new Date();
+        const { targetDate, targetYear, hasReachedZero } = computeTargetEvent(now);
+
+        // Actualizar textos descriptivos de fecha y hora objetivo fija (18:30)
+        dom.targetDateBadge.textContent = `6 de Diciembre de ${targetYear}`;
+        dom.eventTimeSummary.textContent = `Inicio: ${String(TARGET_HOUR).padStart(2, '0')}:${String(TARGET_MINUTE).padStart(2, '0')} hrs`;
+
+        // Actualizar pie de página con fecha actual legible en español
+        try {
+          const formatter = new Intl.DateTimeFormat('es-ES', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          });
+          const formattedNow = formatter.format(now);
+          dom.footerStatus.textContent = `Hora local actual: ${formattedNow} · Rumbo al 6 de diciembre de ${targetYear}`;
+        } catch (err) {
+          dom.footerStatus.textContent = `Rumbo al 6 de diciembre de ${targetYear}`;
+        }
+
+        // Si realmente llegamos al gran día y hora del convivio
+        if (hasReachedZero) {
+          if (!state.isCelebrating) {
+            setCelebrationMode(true);
+          }
+          return;
+        }
+
+        // Si todavía falta tiempo, asegurar que el modo celebración esté desactivado
+        if (state.isCelebrating) {
+          setCelebrationMode(false);
+        }
+
+        // Cálculo exacto de días, horas, minutos y segundos restantes
+        const diffMs = Math.max(0, targetDate.getTime() - now.getTime());
+        const totalSeconds = Math.floor(diffMs / 1000);
+
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        updateDigitElement(dom.daysValue, 'days', days);
+        updateDigitElement(dom.hoursValue, 'hours', hours);
+        updateDigitElement(dom.minutesValue, 'minutes', minutes);
+        updateDigitElement(dom.secondsValue, 'seconds', seconds);
+      }
+
+      // =======================================================================
+      // 5. MOTOR DE CANVAS: DESTELLOS DORADOS DE FONDO + CONFETI FESTIVO
+      // =======================================================================
+      const ctx = dom.canvas.getContext('2d');
+      let canvasWidth = window.innerWidth;
+      let canvasHeight = window.innerHeight;
+
+      // Partículas ambientales flotantes (destellos dorados y champán)
+      const ambientSparkles = [];
+      // Partículas de confeti disparadas por el botón o la celebración
+      const confettiParticles = [];
+
+      // Paleta elegante de confeti festivo (dorados, champán, rubí, marfil y esmeralda)
+      const CONFETTI_COLORS = [
+        '#FDE68A', // Dorado claro
+        '#E5C158', // Oro clásico
+        '#F7E7CE', // Champán
+        '#FFFFFF', // Destello perla
+        '#E14B6A', // Vino/Rubí festivo
+        '#FB923C', // Ámbar cálido
+        '#34D399', // Toque esmeralda navideño
+      ];
+
+      /**
+       * Ajusta el tamaño real del canvas al contenedor/ventana respetando pixelRatio.
+       */
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvasWidth = window.innerWidth;
+        canvasHeight = window.innerHeight;
+
+        dom.canvas.width = Math.floor(canvasWidth * dpr);
+        dom.canvas.height = Math.floor(canvasHeight * dpr);
+        dom.canvas.style.width = `${canvasWidth}px`;
+        dom.canvas.style.height = `${canvasHeight}px`;
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initAmbientSparkles();
+      }
+
+      /**
+       * Crea las partículas ambientales doradas que flotan suavemente en el fondo.
+       */
+      function initAmbientSparkles() {
+        ambientSparkles.length = 0;
+        const count = canvasWidth < 640 ? 34 : 62;
+
+        for (let i = 0; i < count; i++) {
+          ambientSparkles.push({
+            x: Math.random() * canvasWidth,
+            y: Math.random() * canvasHeight,
+            radius: 0.9 + Math.random() * 2.6,
+            speedY: -(0.14 + Math.random() * 0.36),
+            driftX: (Math.random() - 0.5) * 0.25,
+            baseAlpha: 0.18 + Math.random() * 0.45,
+            twinklePhase: Math.random() * Math.PI * 2,
+            twinkleSpeed: 0.015 + Math.random() * 0.03,
+            color: i % 3 === 0 ? '#F7E7CE' : i % 3 === 1 ? '#FDE68A' : '#E5C158',
+            isStar: i % 7 === 0,
+          });
+        }
+      }
+
+      /**
+       * Lanza una ráfaga de confeti festivo desde ambos laterales o la zona central.
+       * @param {number} count - Cantidad de piezas de confeti a generar.
+       * @param {boolean} fromTop - Si es true, cae también desde la parte superior (modo celebración).
+       */
+      function launchConfettiBurst(count = 95, fromTop = false) {
+        // Limitar el máximo simultáneo para mantener 60fps fluidos incluso en móviles
+        const maxAllowed = 420;
+        if (confettiParticles.length > maxAllowed) {
+          confettiParticles.splice(0, confettiParticles.length - maxAllowed + count);
+        }
+
+        for (let i = 0; i < count; i++) {
+          let originX;
+          let originY;
+          let vx;
+          let vy;
+
+          if (fromTop) {
+            // Lluvia festiva distribuida en la parte superior
+            originX = Math.random() * canvasWidth;
+            originY = -12 - Math.random() * 40;
+            vx = (Math.random() - 0.5) * 4.5;
+            vy = 2.2 + Math.random() * 4.2;
+          } else {
+            // Cañones dobles desde las esquinas inferiores + explosión central
+            const lane = i % 3;
+            if (lane === 0) {
+              originX = canvasWidth * 0.15;
+              originY = canvasHeight * 0.78;
+              vx = 2.5 + Math.random() * 7.5;
+              vy = -(7.5 + Math.random() * 8.5);
+            } else if (lane === 1) {
+              originX = canvasWidth * 0.85;
+              originY = canvasHeight * 0.78;
+              vx = -(2.5 + Math.random() * 7.5);
+              vy = -(7.5 + Math.random() * 8.5);
+            } else {
+              originX = canvasWidth * 0.5 + (Math.random() - 0.5) * 90;
+              originY = canvasHeight * 0.58;
+              const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.45;
+              const speed = 5.5 + Math.random() * 8.5;
+              vx = Math.cos(angle) * speed;
+              vy = Math.sin(angle) * speed;
+            }
+          }
+
+          const shapeRoll = Math.random();
+          const shape = shapeRoll < 0.62 ? 'rect' : shapeRoll < 0.86 ? 'circle' : 'star';
+
+          confettiParticles.push({
+            x: originX,
+            y: originY,
+            vx,
+            vy,
+            size: 5 + Math.random() * 6.5,
+            color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+            rotation: Math.random() * Math.PI * 2,
+            rotationSpeed: (Math.random() - 0.5) * 0.22,
+            tiltAngle: Math.random() * Math.PI * 2,
+            tiltSpeed: 0.06 + Math.random() * 0.12,
+            gravity: 0.14 + Math.random() * 0.08,
+            drag: 0.986,
+            opacity: 1,
+            life: 0,
+            maxLife: 170 + Math.random() * 90,
+            shape,
+          });
+        }
+      }
+
+      /**
+       * Dibuja una estrella pequeña de 4 puntas (destello festivo).
+       */
+      function drawFourPointStar(context, x, y, radius) {
+        context.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const r = i % 2 === 0 ? radius : radius * 0.35;
+          const angle = (i * Math.PI) / 4;
+          const px = x + Math.cos(angle) * r;
+          const py = y + Math.sin(angle) * r;
+          if (i === 0) context.moveTo(px, py);
+          else context.lineTo(px, py);
+        }
+        context.closePath();
+        context.fill();
+      }
+
+      /**
+       * Bucle de animación del canvas (destellos ambientales + física de confeti).
+       */
+      function animateCanvas() {
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        // 1. Dibujar y mover los destellos dorados ambientales
+        for (let i = 0; i < ambientSparkles.length; i++) {
+          const p = ambientSparkles[i];
+          p.y += p.speedY;
+          p.x += p.driftX + Math.sin(p.twinklePhase * 0.7) * 0.12;
+          p.twinklePhase += p.twinkleSpeed;
+
+          // Reaparecer suavemente desde la parte inferior si sale por arriba
+          if (p.y < -10) {
+            p.y = canvasHeight + 10;
+            p.x = Math.random() * canvasWidth;
+          }
+          if (p.x < -10) p.x = canvasWidth + 10;
+          if (p.x > canvasWidth + 10) p.x = -10;
+
+          const alpha = Math.max(0.05, p.baseAlpha + Math.sin(p.twinklePhase) * 0.28);
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = p.color;
+
+          if (p.isStar) {
+            drawFourPointStar(ctx, p.x, p.y, p.radius * 2.1);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // 2. Dibujar y actualizar las piezas de confeti festivo
+        for (let i = confettiParticles.length - 1; i >= 0; i--) {
+          const c = confettiParticles[i];
+          c.life += 1;
+
+          // Física de arrastre aéreo y gravedad
+          c.vx *= c.drag;
+          c.vy = c.vy * c.drag + c.gravity;
+          c.x += c.vx + Math.sin(c.tiltAngle) * 0.65;
+          c.y += c.vy;
+
+          c.rotation += c.rotationSpeed;
+          c.tiltAngle += c.tiltSpeed;
+
+          // Desvanecimiento suave al final de su recorrido
+          if (c.life > c.maxLife * 0.72) {
+            c.opacity = Math.max(0, 1 - (c.life - c.maxLife * 0.72) / (c.maxLife * 0.28));
+          }
+
+          // Eliminar si ya salió de pantalla o terminó su ciclo
+          if (c.y > canvasHeight + 30 || c.opacity <= 0.01) {
+            confettiParticles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rotation);
+          // Efecto 3D de giro de papel brillante
+          const scaleY = Math.cos(c.tiltAngle);
+          ctx.scale(1, Math.abs(scaleY) < 0.2 ? 0.2 : scaleY);
+          ctx.globalAlpha = c.opacity;
+          ctx.fillStyle = c.color;
+
+          if (c.shape === 'rect') {
+            ctx.fillRect(-c.size / 2, -c.size * 0.32, c.size, c.size * 0.64);
+          } else if (c.shape === 'circle') {
+            ctx.beginPath();
+            ctx.arc(0, 0, c.size * 0.42, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            drawFourPointStar(ctx, 0, 0, c.size * 0.65);
+          }
+
+          ctx.restore();
+        }
+
+        window.requestAnimationFrame(animateCanvas);
+      }
+
+      // =======================================================================
+      // 6. EVENTOS DE INTERFAZ Y ARRANQUE INICIAL
+      // =======================================================================
+
+      function bindEvents() {
+        // Botón festivo de brindis y confeti
+        dom.confettiBtn.addEventListener('click', () => {
+          launchConfettiBurst(110, false);
+          showToast('¡Salud! ¡Que empiece el espíritu del convivio!');
+        });
+
+        // Redimensionamiento responsivo del canvas y la guirnalda
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimeout);
+          resizeTimeout = setTimeout(() => {
+            resizeCanvas();
+            renderGarlandLights();
+          }, 120);
+        });
+      }
+
+      /**
+       * Inicializa todos los componentes al cargar la página.
+       */
+      function init() {
+        try {
+          renderGarlandLights();
+          resizeCanvas();
+          bindEvents();
+
+          // Primera actualización inmediata + intervalo cada segundo
+          updateCountdown();
+          setInterval(updateCountdown, 1000);
+
+          // Iniciar animación fluida de destellos y confeti
+          animateCanvas();
+
+          // Pequeña bienvenida sutil de confeti al abrir la página
+          setTimeout(() => {
+            launchConfettiBurst(42, true);
+          }, 450);
+        } catch (error) {
+          console.error('Error al inicializar el conteo regresivo:', error);
+        }
+      }
+
+      window.addEventListener('load', init);
+    })();
+  </script>
 </body>
 </html>
