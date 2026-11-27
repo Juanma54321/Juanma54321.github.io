@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Conteo Regresivo — Convivio de Fin de Año | 6 de Diciembre</title>
+  <title>Conteo Regresivo — Convivio de Fin de Año | 5 de Diciembre</title>
 
   <!-- Google Fonts: Playfair Display (títulos elegantes) y Montserrat (números y textos claros) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -381,7 +381,7 @@
       <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 2L14.4 9.2L22 12L14.4 14.8L12 22L9.6 14.8L2 12L9.6 9.2L12 2Z" />
       </svg>
-      <span id="target-date-badge">6 de Diciembre</span>
+      <span id="target-date-badge">5 de Diciembreasdf</span>
       <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 2L14.4 9.2L22 12L14.4 14.8L12 22L9.6 14.8L2 12L9.6 9.2L12 2Z" />
       </svg>
@@ -465,7 +465,7 @@
     <section
       id="countdown-grid"
       class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6 w-full max-w-4xl mx-auto mb-8"
-      aria-label="Tiempo faltante para el 6 de diciembre"
+      aria-label="Tiempo faltante para el 5 de diciembre"
       aria-live="polite"
     >
       <!-- Tarjeta: Días -->
@@ -602,7 +602,7 @@
   <script>
     /**
      * =========================================================================
-     * APLICACIÓN: CONTEO REGRESIVO - CONVIVIO DE FIN DE AÑO (6 DE DICIEMBRE)
+     * APLICACIÓN: CONTEO REGRESIVO - CONVIVIO DE FIN DE AÑO (5 DE DICIEMBRE)
      * =========================================================================
      * Módulos incluidos:
      * 1. Generación responsiva de la guirnalda superior de luces cálidas.
@@ -634,10 +634,10 @@
         canvas: document.getElementById('festive-canvas'),
       };
 
-      // Constantes de la fecha y hora objetivo: 6 de diciembre a las 18:30 hrs
+      // Constantes de la fecha y hora objetivo: 5 de diciembre a las 18:30 hrs
       // (en JS, enero = 0, diciembre = 11)
       const TARGET_MONTH_INDEX = 11;
-      const TARGET_DAY = 6;
+      const TARGET_DAY = 5;
       const TARGET_HOUR = 18;
       const TARGET_MINUTE = 30;
 
@@ -713,7 +713,7 @@
       }
 
       // =======================================================================
-      // 4. LÓGICA DEL CONTEO REGRESIVO DINÁMICO HACIA EL 6 DE DICIEMBRE (18:30)
+      // 4. LÓGICA DEL CONTEO REGRESIVO DINÁMICO HACIA EL 5 DE DICIEMBRE (18:30)
       // =======================================================================
 
       /**
@@ -846,9 +846,9 @@
             minute: '2-digit',
           });
           const formattedNow = formatter.format(now);
-          dom.footerStatus.textContent = `Hora local actual: ${formattedNow} · Rumbo al 6 de diciembre de ${targetYear}`;
+          dom.footerStatus.textContent = `Hora local actual: ${formattedNow} · Rumbo al 5 de diciembre de ${targetYear}`;
         } catch (err) {
-          dom.footerStatus.textContent = `Rumbo al 6 de diciembre de ${targetYear}`;
+          dom.footerStatus.textContent = `Rumbo al 5 de diciembre de ${targetYear}`;
         }
 
         // Si realmente llegamos al gran día y hora del convivio
